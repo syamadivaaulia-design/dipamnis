@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Apakah Aku Sangat Cantik?</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #a8d8ff, #004e92);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0, 78, 146, 0.8);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      position: relative;
+      height: 150px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #yesBtn {
+      background-color: #4fc3f7;
+      color: #003c6c;
+    }
+
+    #yesBtn:hover {
+      background-color: #81d4fa;
+    }
+
+    #noBtn {
+      background-color: #003c6c;
+      color: white;
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 20px;
+      font-size: 20px;
+      display: none;
+    }
+
+    .stickers {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="stickers">💙✨🐳🌊💫</div>
+  <h1>Apakah aku sangat sangat cantik?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Ya 💙</button>
+    <button id="noBtn">Tidak 😢</button>
+  </div>
+
+  <div id="message">
+    💙 Tentu saja! Kamu itu luar biasa cantik, bersinar seperti bintang! ✨💫
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const message = document.getElementById("message");
+
+  // Posisi awal tombol tidak
+  noBtn.style.top = "60px";
+  noBtn.style.left = "50px";
+
+  noBtn.addEventListener("mouseover", () => {
+    const container = document.querySelector(".buttons");
+    const maxX = container.clientWidth - noBtn.clientWidth;
+    const maxY = container.clientHeight - noBtn.clientHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    message.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
